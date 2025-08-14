@@ -1,0 +1,32 @@
+
+while True:
+    print("\n--- Ders notu ortalamasını hesaplama ---")
+    
+    try:
+        ders_sayisi = int(input("Kaç tane not gireceksiniz? (2-4 arası): "))
+        
+        if ders_sayisi < 2 or ders_sayisi > 4:
+            print("Lütfen 2 ile 4 arasında bir sayı girin.")
+            continue
+        
+        notlar = []
+        for i in range(ders_sayisi):
+            not_ = float(input(f"{i+1}. notu girin: "))
+            notlar.append(not_)
+        
+        ortalama = sum(notlar) / ders_sayisi
+        print(f"Ortalama: {ortalama:.2f}")
+        
+        if ortalama >= 50:
+            print("Durum: Geçti :)")
+        else:
+            print("Durum: Kaldı :(")
+            
+        devam = input("programdan çıkmak istiyormusunuz (e/h):")
+        if devam.lower()=="e":
+            print("programdan çıkılıyor")
+            break 
+    
+    except ValueError:
+        print("Lütfen geçerli bir sayı girin!")
+       
